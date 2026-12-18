@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "description": "滤波插件配置：enabled 决定是否调用，order 决定串联顺序。数字越小越先执行。",
+
+  "default_dt": 0.0229,
+
+  "fields": [
+    {
+      "name": "pitch_deg",
+      "pipeline": [
+        {"plugin": "kalman", "enabled": true, "order": 1,
+         "params": {"q": 0.01, "r": 0.08},
+         "comment": "云台俯仰角：卡尔曼自适应平滑，抑制 PnP 抖动"}
+      ]
+    },
+    {
+      "name": "yaw_deg",
+      "pipeline": [
+        {"plugin": "kalman", "enabled": true, "order": 1,
+         "params": {"q": 0.01, "r": 0.08},
+         "comment": "云台偏航角：同上"}
+      ]
+    },
+    {
+      "name": "roll_deg",
+      "pipeline": [
+        {"plugin": "ema", "enabled": false, "order": 1,
+         "params": {"alpha": 0.3},
+         "comment": "横滚角恒为0，默认不滤波；需要时把 enabled 改 true"}
+      ]
+    }
+  ],
+
+  "alternatives": {
+    "note": "以下是可选插件示例，把某字段 pipeline 里的条目替换/追加即可启用，order 控制顺序",
+    "moving_average": {"plugin": "moving_average", "enabled": false, "order": 2,
+                       "params": {"window": 5}, "comment": "滑动平均：窗口内等权，适合白噪声"},
+    "lowpass": {"plugin": "lowpass", "enabled": false, "order": 2,
+                "params": {"rc": 0.1}, "comment": "一阶低通：按时间常数平滑，与帧率解耦"},
+    "ema": {"plugin": "ema", "enabled": false, "order": 2,
+            "params": {"alpha": 0.3}, "comment": "EMA：O(1) 递推，最轻量"}
+  }
+}

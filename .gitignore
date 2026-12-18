@@ -1,0 +1,65 @@
+# ============================================================
+# 仓库范围：只纳入 filters/ 与 armor_detector/ 的源码和文档
+# 其余大工程、数据、备份默认全部忽略
+# ============================================================
+
+# ---- 只跟踪以下两个目录（白名单：先忽略全部，再放行）----
+/*
+!/filters/
+!/armor_detector/
+!/.gitignore
+!/.gitattributes
+!/README.md
+
+# ---- Python 缓存与编译产物 ----
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.obj
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# ---- 日志（运行产生，不入库）----
+*.log
+logs/
+**/logs/
+
+# ---- 数据文件（体积大/可变，不入库）----
+*.csv
+*.mp4
+*.avi
+*.bin
+*.onnx
+*.xml
+*.zip
+*.bak
+*.bak_*
+*.tmp
+
+# ---- 图片/可视化产出（截图与叠加图，不入库）----
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.pdf
+shots/
+shots3/
+pnp_shots*/
+vision_scene/
+**/shots/
+armor_detector/**/output/
+# filters/output 的对比图/报告保留（验收产物，几 KB）
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- 排除项说明（放行必要的配置文件）----
+# 阶段代码里的静态 json/yaml 配置体积极小，保留：
+!/armor_detector/**/*.json
+!/filters/**/*.json

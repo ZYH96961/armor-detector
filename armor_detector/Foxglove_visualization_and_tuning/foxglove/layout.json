@@ -1,0 +1,72 @@
+{
+  "configById": {
+    "3d-panel": {
+      "camera": {
+        "distance": 12,
+        "position": {"x": 8, "y": 8, "z": 6},
+        "target": {"x": 3, "y": 0, "z": 0}
+      },
+      "followMode": "follow-frame",
+      "followFrameId": "base_link",
+      "transforms": {},
+      "showDebug": false
+    },
+    "image-overlay": {
+      "topic": "/vision/image_overlay",
+      "calibrationMode": "raw"
+    },
+    "image-raw": {
+      "topic": "/camera/image_raw",
+      "calibrationMode": "raw"
+    },
+    "plot-dist-rms": {
+      "title": "距离 / 重投影误差曲线",
+      "paths": [
+        {"value": "/vision/dist.data", "label": "平均距离 (m)"},
+        {"value": "/vision/reproj_rms.data", "label": "重投影 RMS (px)"}
+      ],
+      "xAxisVal": "timestamp",
+      "showLegend": true,
+      "legendDisplay": "top"
+    },
+    "params-panel": {
+      "node": "/exam_vision"
+    }
+  },
+  "globalVariables": {},
+  "layout": {
+    "version": 1,
+    "panels": [
+      {
+        "title": "3D 场景（TF树 + 目标位姿 Marker）",
+        "type": "3D",
+        "panelID": "3d-panel",
+        "config": {}
+      },
+      {
+        "title": "叠加图（绿=检测 红=重投影 黄=误差）",
+        "type": "Image",
+        "panelID": "image-overlay",
+        "config": {}
+      },
+      {
+        "title": "原始图像",
+        "type": "Image",
+        "panelID": "image-raw",
+        "config": {}
+      },
+      {
+        "title": "距离 / 重投影误差曲线（/vision/dist + /vision/reproj_rms）",
+        "type": "Plot",
+        "panelID": "plot-dist-rms",
+        "config": {}
+      },
+      {
+        "title": "实时参数（ros2 param set 同步生效）",
+        "type": "Parameters",
+        "panelID": "params-panel",
+        "config": {}
+      }
+    ]
+  }
+}

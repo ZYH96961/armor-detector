@@ -1,0 +1,42 @@
+{
+  "transforms": [
+    {
+      "header": {
+        "frame_id": "base_link"
+      },
+      "child_frame_id": "camera_link",
+      "transform": {
+        "translation": {
+          "x": 0.0461892,
+          "y": 0.0,
+          "z": -0.0603874
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.045484302229170284,
+          "z": 0.0,
+          "w": 0.9989650535683046
+        }
+      }
+    },
+    {
+      "header": {
+        "frame_id": "camera_link"
+      },
+      "child_frame_id": "camera_optical_frame",
+      "transform": {
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": -0.5,
+          "y": 0.5,
+          "z": -0.5,
+          "w": 0.5
+        }
+      }
+    }
+  ]
+}

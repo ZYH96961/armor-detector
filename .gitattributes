@@ -1,0 +1,25 @@
+# 强制文本文件在仓库内统一使用 LF 换行。
+# 避免 Windows 上 git autocrlf 把 LF 转成 CRLF，导致 .sh 脚本在 WSL 里
+# 出现 "set: -" / "cd: $'...\r': No such file" 等错误（本项目实机踩过此坑）。
+
+* text=auto eol=lf
+
+# 明确指定脚本与源码为 LF
+*.sh   text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.cpp  text eol=lf
+*.h    text eol=lf
+
+# 二进制文件不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.zip binary
+*.onnx binary
+*.bin binary
